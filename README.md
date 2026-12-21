@@ -1,119 +1,76 @@
 # Age Increment
 
-誕生日の報告文と、名前入りのバースデーカードを作れる静的サイトです。公開版 v3 のHTML・CSS・JavaScriptとドット絵を収録しています。
+<img src="dist/cake.svg" alt="ろうそくを立てたドット絵のケーキ" width="120">
 
-**すぐに公開する場合は、同梱の `cloudflare-pages.zip` をそのまま Cloudflare Pages にアップロードしてください。** 外側のソース一式のZIPは、最初に一度だけ展開します。管理画面から公開するだけなら、ビルド、Node.js、APIキー、データベースは不要です。
+誕生日を `age++` でお知らせする、ドット絵のバースデーカードメーカーです。年齢を選ぶと、生まれてからの日数や同じ年に登場した作品を使って、Xの投稿文と画像を作れます。
 
-## Cloudflare Pages で公開する
+## 使い方
 
-### 管理画面から公開
+1. 新しい年齢を選びます。誕生日以外に試すときは「生年月日を指定」から実際の日付を入力できます。
+2. 「同い年」「リリース」「ガチャ」「豆知識」から好きなネタを選びます。
+3. 投稿に追加する項目を選んで、プレビューで文章を編集します。
+4. 「カードを作る」で名前と背景を選び、PNGを保存するか画像をコピーします。
+5. 「Xでポストする」で投稿画面を開きます。画像は自分で添付し、内容を確認して送信してください。
 
-1. [Cloudflare ダッシュボード](https://dash.cloudflare.com/) にログインし、公開先のアカウントで **Workers & Pages** を開きます。
-2. **Create application** を選び、Pages の **Get started** から **Drag and drop your files** に進みます。
-3. プロジェクト名を指定します。たとえば `age-increment` が使用済みの場合は別の名前を選びます。
-4. **このREADMEと同じ階層にある `cloudflare-pages.zip`** をドラッグ＆ドロップします。`dist` フォルダを直接アップロードすることもできます。
-5. **Deploy site** または **Save and Deploy** を選びます。完了後、表示された `https://<プロジェクト名>.pages.dev` を開きます。
+### できること
 
-ソース一式を置いたフォルダには、説明書とテストも入っています。公開対象は `dist` の中身だけです。公開ルートに `index.html` があることを確認してください。
+| 機能 | 内容 |
+| --- | --- |
+| 同い年 | ゲーム、Webサービス、映画・アニメ、新語・流行語を出典付きで紹介 |
+| リリースノート | 今年の新機能、改善、既知の不具合をランダムに生成 |
+| 実績・ガチャ | 年齢に応じた称号と、今年の能力値を抽選するガチャ |
+| 豆知識 | 数字にまつわる話、惑星での年齢、次の記念日など |
+| カード | 青空・夕焼け・星空から背景を選べる1200×900のPNG |
 
-**Git連携を予定している場合** は、最初から [Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/) を選びます。Direct Upload で作成したプロジェクトを後からGit連携方式へ変更するには、新しいプロジェクトが必要です。Git連携では、このREADMEがある階層をリポジトリのルートに置き、フレームワークは None、ビルドコマンドは空欄、出力ディレクトリは `dist` に設定します。配布用ZIPをGitに含める必要はありません。
+## 開発環境
 
-### コマンドで公開する場合
+HTML、CSS、JavaScript、SVGで構成しています。**`dist/` が編集対象のソースと公開ディレクトリを兼ねています。** ビルドや依存パッケージのインストールは不要です。
 
-Node.js と npm を使う場合は、ターミナルでこのREADMEがあるディレクトリに移動し、次を実行します。初回はブラウザで Cloudflare にログインします。以下の `age-increment` と `main` は、希望するプロジェクト名と本番ブランチ名に合わせてください。
-
-```sh
-npx wrangler login
-npx wrangler pages project create age-increment --production-branch main
-```
-
-すでにプロジェクトがあれば作成の行は省略できます。続いて本番環境に公開します。
-
-```sh
-npx wrangler pages deploy dist --project-name age-increment --branch main
-```
-
-Wrangler に渡すのは `dist` フォルダです。
-
-## 手元で動かす
-
-このREADMEがあるディレクトリで次のどちらかを実行します。
-
-**Python 3 を使う場合**
+リポジトリのルートで次を実行し、[ローカルのページ](http://127.0.0.1:8000/) を開きます。終了は Ctrl+C です。
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-[http://127.0.0.1:8000/](http://127.0.0.1:8000/) を開きます。
+### テスト
 
-**Wrangler を使う場合**
-
-```sh
-npx wrangler pages dev dist
-```
-
-ターミナルに表示されるローカルURLを開きます。終了はどちらも Ctrl+C です。画像生成とクリップボード操作を確認する際は、ローカルサーバーまたはHTTPSで開いてください。
-
-## 編集するファイル
-
-| ファイル | 内容 |
-| --- | --- |
-| `dist/index.html` | 画面の構造、タイトル、説明文 |
-| `dist/style.css` と `dist/bonus.css` | レイアウト、配色、スマホ向けの表示 |
-| `dist/app.js` | 投稿文、年齢別の称号、リリースノート、ガチャ、X連携 |
-| `dist/facts.js` | 年齢と経過日数の計算、豆知識、今年のクエスト |
-| `dist/years.js` | 同い年の作品・サービス、新語・流行語、出典リンク |
-| `dist/card.js` | バースデーカードの描画、PNG保存、画像コピー |
-| `dist/*.svg` | ケーキ、背景、アイコンなどのドット絵 |
-| `artwork.mjs` | SVGを生成する開発用スクリプト |
-| `test.cjs` | 経過日数、うるう日、対象年、画像参照のテスト |
-| `cloudflare-pages.zip` | 配布時点の `dist` の中身だけをまとめた初回公開用ZIP |
-
-編集するのは `dist` 内のファイルです。ビルド工程はありません。ドット絵を作り直す場合だけ、Node.js で `node artwork.mjs` を実行してください。対象のSVGを上書きするため、直接編集したSVGがある場合は先に変更を退避してください。
-
-## 動作確認と再デプロイ
-
-Node.js があれば、プロジェクトのルートで次のテストを実行できます。配布時は Node.js 24 で確認しています。
+Node.js 24 で動作確認しています。年齢1〜150歳、うるう日、次の記念日、年別データの件数、画像の参照先を検査します。
 
 ```sh
 node test.cjs
 ```
 
-ブラウザでも次の動作を確認してください。
+### 変更するファイル
 
-- 年齢を変えると日数、称号、同い年のデータが連動する。
-- 年齢を隠すと、自動生成した投稿とカードから年齢・経過日数・生年が消える。
-- 「カードを作る」から背景と名前を変え、1200×900のPNGを保存できる。
-- Xの投稿画面を開き、プレビューの改行やハッシュタグが意図どおりに入る。テストでは送信せずに閉じる。
-
-**更新時は、編集後の `dist` フォルダを使います。** 同梱のZIPは自動更新されません。Cloudflare Pages の対象プロジェクトで **Create a new deployment** を選び、まず Preview で確認し、公開時は Production に同じ内容をアップロードします。CLIの場合は前述の `pages deploy` を再実行します。
-
-ZIPで再アップロードしたい場合は、次のコマンドで `dist` 直下から新しいZIPを作れます（macOS / Linux、Python 3）。
-
-```sh
-cd dist
-python3 -m zipfile -c ../pages-update.zip *.html *.css *.js *.svg
-cd ..
-```
-
-### 仕様と注意点
-
-- 年齢だけを指定すると、端末の日付を誕生日として計算します。生年月日を指定すると、生まれた日を0日として当日までの経過日数を求めます。日数を公開すると生年月日を逆算できるため、必要に応じて「日数」を外してください。
-- 入力した年齢・生年月日・名前はブラウザ内で処理します。ガチャの本番結果は日付ごとに同じタブの `sessionStorage` に保持します。本人確認やサーバーによる回数制限はありません。
-- 「同い年」の収録範囲は1971〜2025年です。年によって項目数が異なります。新しい年を追加するときは `dist/years.js` の各データと出典、および `test.cjs` の検証範囲を更新します。
-- Xの投稿ボタンは投稿文を入れた作成画面を開きます。画像は自動添付されないので、PNGを保存またはコピーしてX側で添付してください。クリップボードの対応状況はブラウザに依存します。
-
-### 困ったとき
-
-| 症状 | 確認すること |
+| ファイル | 内容 |
 | --- | --- |
-| トップページが404になる | アップロードしたZIPの直下に `index.html` があるか確認します。 |
-| 編集が反映されない | 初回公開用ZIPを再利用していないか、Production側のURLを見ているか確認します。 |
-| ボタンや画像が動かない | `dist` の全ファイルをまとめてアップロードします。画像の保存は長押しや右クリックでも試せます。 |
+| [dist/index.html](dist/index.html) | 画面の構造と各種ダイアログ |
+| [dist/style.css](dist/style.css)、[dist/bonus.css](dist/bonus.css) | レイアウトとスマホ表示 |
+| [dist/app.js](dist/app.js) | 投稿文、称号、リリースノート、ガチャ、X連携 |
+| [dist/facts.js](dist/facts.js) | 日付計算、豆知識、クエスト |
+| [dist/years.js](dist/years.js) | 1971〜2025年のデータと出典。年代によって掲載項目が異なります |
+| [dist/card.js](dist/card.js) | 画像の描画、保存、コピー |
+| [artwork.mjs](artwork.mjs) | ドット絵のSVGを生成するスクリプト |
+| [test.cjs](test.cjs) | テスト。収録年を追加したらテストの対象範囲も更新します |
 
-### Cloudflare 公式ドキュメント
+ドット絵を変更するときは `artwork.mjs` を編集し、`node artwork.mjs` を実行します。生成された `dist/*.svg` も一緒にコミットしてください。この操作は対象のSVGを上書きします。
 
-- [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/)
-- [ローカルでの動作確認](https://developers.cloudflare.com/pages/functions/local-development/)
-- [Pages のビルド設定](https://developers.cloudflare.com/pages/configuration/build-configuration/)
+## GitHub と Cloudflare Pages
+
+[初回のGitHub登録とCloudflare Pagesの設定](DEPLOY.md) に、GitHub CLIと通常のGitの手順をまとめています。
+
+| 設定 | 値 |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | 空欄 |
+| Build output directory | `dist` |
+| Root directory | 空欄（リポジトリ直下） |
+| 環境変数 | 不要 |
+
+## データの扱い
+
+- 年齢だけを入力すると、端末の日付を誕生日とみなします。生年月日を入力した場合は、生まれた日を0日として今日までの経過日数を数えます。
+- 生年月日や名前はブラウザ内で処理します。ガチャの結果は同じタブで日付ごとに `sessionStorage` に保持します。
+- 経過日数から生年月日を逆算できます。年齢を伏せるときは「年齢を隠す」を使い、手動で編集した文面や画像も共有前に確認してください。
+- Xの投稿画面を開くと、プレビューの文章がXに渡ります。自動投稿は行いません。
