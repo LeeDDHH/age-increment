@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff9ec">
+<meta name="referrer" content="no-referrer">
+<title>Age Increment｜誕生日をXでお知らせ</title>
+<meta name="description" content="新しい年齢を選んで、誕生日の報告をXにポスト。年齢を伏せた文面にもできます。">
+<meta property="og:title" content="Age Increment">
+<meta property="og:description" content="誕生日を、age++ でお知らせしよう。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="heart.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="facts.js" defer></script>
+<link rel="stylesheet" href="bonus.css">
+<script src="years.js" defer></script>
+<script src="app.js" defer></script>
+<script src="card.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1><img src="heart.svg" alt=""><img src="title.svg" alt="Age Increment"><img src="heart.svg" alt=""></h1>
+    <p>誕生日を、<strong>age++</strong> でお知らせしよう。</p>
+  </header>
+  <section class="panel" aria-label="誕生日の投稿を作る">
+    <div class="scene">
+      <div class="land">
+
+        <div id="confetti"></div>
+      </div>
+      <div class="sprite"><img class="cake" src="cake.svg" alt=""><img class="bonus" src="bonus.svg" alt=""></div>
+      <div class="score" aria-live="polite">
+        <div id="scoreLabel">生まれてから</div>
+        <div class="count"><strong id="days"></strong><span id="unit">日</span></div>
+        <div id="milestone"></div>
+      </div>
+    </div>
+    <div class="award" id="award">
+      <img src="medal.svg" id="medal" alt="">
+      <div><span>実績解除！</span><strong id="awardName" aria-live="polite"></strong></div>
+      <button id="createCard" type="button" aria-haspopup="dialog"><svg class="stroke" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-4 3 2 4-5 5 6"/></svg>カードを作る</button>
+    </div>
+    <div class="controls">
+      <div class="setting">
+        <label class="heading" for="age">新しい年齢</label>
+        <div class="stepper">
+          <button id="minus" type="button" aria-label="1歳減らす"><svg viewBox="0 0 20 20"><path d="M2 8h16v4H2z"/></svg></button>
+          <div class="value">
+            <input id="age" type="text" role="spinbutton" inputmode="numeric" autocomplete="off" aria-valuemin="1" aria-valuemax="150" aria-valuenow="25" value="25" spellcheck="false"><span>歳</span>
+          </div>
+          <button id="plus" type="button" aria-label="1歳増やす"><svg viewBox="0 0 20 20"><path d="M2 8h6V2h4v6h6v4h-6v6H8v-6H2z"/></svg></button>
+        </div>
+        <label class="hide"><input type="checkbox" role="switch" id="hide" autocomplete="off"><span class="switch"></span>年齢を隠す</label>
+      </div>
+      <div id="dateBar">
+        <span id="basis"></span>
+        <button id="pick" type="button" aria-haspopup="dialog"><svg class="stroke" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg><span id="pickLabel">生年月日を指定</span></button>
+      </div>
+      <div id="bonusArea">
+        <div class="modes" role="group" aria-label="カードに載せるネタ">
+          <button type="button" data-mode="year"><img src="pad.svg" alt="">同い年</button>
+          <button type="button" data-mode="release"><img src="disk.svg" alt="">リリース</button>
+          <button type="button" data-mode="roll"><img src="capsule.svg" alt="">ガチャ</button>
+          <button type="button" data-mode="fact"><img src="chest.svg" alt="">豆知識</button>
+        </div>
+        <section id="yearPanel" class="bonusPanel">
+          <div class="panelRow"><h2 id="yearTitle"></h2><button id="sources" type="button">出典</button></div>
+          <div id="items"></div>
+        </section>
+        <section id="releasePanel" class="bonusPanel" hidden>
+          <div class="panelRow"><h2>人生のリリースノート</h2><button id="reroll" type="button">別の内容</button></div>
+          <div id="changes" aria-live="polite"></div>
+        </section>
+        <section id="rollPanel" class="bonusPanel" hidden>
+          <div class="panelRow"><h2 id="rollTitle">誕生日限定ガチャ</h2><span id="rank"></span></div>
+          <div id="lottery"><img src="capsule.svg" alt=""><div><p id="rollIntro"></p><button type="button" id="draw">ガチャを引く</button></div></div>
+          <div id="attributes" aria-live="polite"></div>
+        </section>
+      <section class="fun" id="fun">
+        <img id="icon" alt="" src="chest.svg">
+        <div class="funTop">
+          <h2 id="kind"></h2>
+          <button id="again" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.2M16 8h.2M12 12h.2M8 16h.2M16 16h.2" stroke-width="3"/></svg><span id="nextLabel">別のネタ</span></button>
+        </div>
+        <div id="factArea"><div aria-live="polite" id="fact"></div>
+        <small hidden id="aboutSpace">1年の長さは地球の日数で<a href="https://science.nasa.gov/resource/mars-in-a-minute-how-long-is-a-year-on-mars/" target="_blank" rel="noreferrer">火星が約687日</a>、<a href="https://science.nasa.gov/mercury/facts/" target="_blank" rel="noreferrer">水星が約88日</a>（NASA）。</small></div>
+      </section>
+      </div>
+      <div class="extras">
+        <span>投稿に追加</span>
+        <label id="dayOption"><input type="checkbox" id="withDays" checked autocomplete="off">日数</label>
+        <label><input type="checkbox" id="withBadge" autocomplete="off">称号</label>
+        <label id="topicOption"><input type="checkbox" id="withFact" autocomplete="off"><span id="extraLabel">豆知識</span></label>
+      </div>
+      <div class="line">
+        <label class="heading" for="draft">投稿プレビュー</label>
+        <button id="shuffle" type="button"><svg class="stroke" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.4 5-3.5M14 9c1-2 2.5-3 4-3h3m-3-3 3 3-3 3"/></svg>文面を変える</button>
+      </div>
+      <div class="sheet">
+        <textarea id="draft" rows="3" spellcheck="false" aria-label="投稿プレビュー（直接編集できます）" autocomplete="off"></textarea>
+        <button id="edit" type="button" aria-label="投稿文を編集する" title="投稿文を編集する"><svg class="stroke" viewBox="0 0 24 24"><path d="M4 16 16.5 3.5a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1zM14.5 5.5l4 4"/></svg></button>
+      </div>
+      <div id="warning" role="alert"></div>
+      <div class="actions">
+        <a id="post" target="_blank" rel="noopener noreferrer" aria-label="Xでポストする（新しいタブ）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.1 8.1L23.3 22h-6.6l-5.2-7.3L5.1 22H2l8-9.2L1.8 2h6.8l4.7 6.4L18.9 2Zm-1.1 18h1.9L7.5 3.9H5.4L17.8 20Z"/></svg>でポストする</a>
+        <button id="copy" type="button"><svg class="stroke" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h.5"/></svg>コピー</button>
+      </div>
+    </div>
+  </section>
+  <footer><svg class="stroke" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>入力した内容はこのサイトに保存されません</footer>
+</main>
+<dialog id="sourceDialog" aria-labelledby="srcTitle">
+  <h2 id="srcTitle">生まれた年のデータ</h2>
+  <p>ゲームは初登場、映画・アニメは日本での公開・放送、Webサービスは登場や国内版開始、新語・流行語は受賞の年を使っています。記録がある項目だけを表示します。</p>
+  <div id="links"></div><button type="button" class="close">閉じる</button>
+</dialog>
+<dialog id="cardDialog" aria-labelledby="cardTitle">
+  <div class="panelRow"><h2 id="cardTitle">バースデーカード</h2><button type="button" class="close">閉じる</button></div>
+  <img id="previewImage" alt="作成したバースデーカード">
+  <div id="cardError" role="alert"></div>
+  <label class="nameInput">名前（任意）<input id="nickname" maxlength="24" autocomplete="off" placeholder="ニックネーム"></label>
+  <div class="palette"><span>背景</span><button data-color="0" aria-label="青空"></button><button data-color="1" aria-label="夕焼け"></button><button data-color="2" aria-label="星空"></button></div>
+  <div class="imageActions"><a id="saveImage" download="AgeIncrement.png">PNGで保存</a><button id="copyImage" type="button">画像をコピー</button></div>
+  <p>画像の長押しや右クリックでも保存できます。Xには保存した画像を投稿画面で添付してください。</p>
+</dialog>
+<dialog id="dateDialog" aria-labelledby="dialogTitle">
+  <form id="birthdayForm">
+    <h2 id="dialogTitle">生年月日で計算</h2>
+    <p>生まれた日を0日として、今日までの経過日数と満年齢を計算します。年齢を手動で変えると、今日が誕生日の設定に戻ります。</p><p>生年月日は端末内で計算にだけ使います。経過日数を投稿すると、生年月日を逆算できます。</p>
+    <label for="dob">生年月日</label>
+    <input type="date" id="dob" required autocomplete="off">
+    <div id="dateError" role="alert"></div>
+    <div class="dialogActions">
+      <button type="button" id="cancel">キャンセル</button>
+      <button id="apply" type="submit">計算する</button>
+    </div>
+    <button id="resetDate" type="button">今日が誕生日の設定に戻す</button>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
